@@ -370,6 +370,7 @@ def _parse_datetime_config(config: dict, key: str) -> datetime:
         normalized = f"{normalized[:-1]}+00:00"
     return datetime.fromisoformat(normalized)
 
+
 def set_credentials_for_esdl_database() -> None:
     """Set credentials for the ESDL database based on environment variables."""
     db_host = EnvSettings.db_hostname()
@@ -377,6 +378,7 @@ def set_credentials_for_esdl_database() -> None:
     db_username = EnvSettings.db_username()
     db_password = EnvSettings.db_password()
     Credentials.add_credential(f"{db_host}:{db_port}", db_username, db_password)
+
 
 def save_debug_esdl(
     simulation_id: uuid.UUID | str, input_esdl: str, output_esdl: str, base_dir: str | Path = "."

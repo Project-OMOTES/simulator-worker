@@ -34,7 +34,8 @@ from simulator_worker.utils import (
     _parse_float_config,
     add_datetime_index,
     create_output_esdl,
-    save_debug_esdl, set_credentials_for_esdl_database,
+    save_debug_esdl,
+    set_credentials_for_esdl_database,
 )
 
 
