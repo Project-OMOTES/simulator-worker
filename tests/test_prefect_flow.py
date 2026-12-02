@@ -213,14 +213,13 @@ def test_simulator_flow_returns_failed_state_when_failure_artifact_write_fails()
 
 @pytest.mark.parametrize(
     "missing_name",
-    ["ESDL_OUTPUT_PROFILES_TYPE", "DB_HOSTNAME", "DB_PORT", "DB_USERNAME", "DB_PASSWORD"],
+    ["DB_HOSTNAME", "DB_PORT", "DB_USERNAME", "DB_PASSWORD"],
 )
-def test_create_output_esdl_requires_output_profile_database_settings(
+def test_database_settings(
     missing_name: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Fail on a missing output profile setting instead of falling back to legacy INFLUXDB_* values or defaults."""
     # Arrange
-    input_esdl = (Path(__file__).parent / "data" / "esdl" / "simulator_tutorial.esdl").read_text()
     for name, value in (
         S3_TEST_ENV
         | {
@@ -232,7 +231,28 @@ def test_create_output_esdl_requires_output_profile_database_settings(
     ).items():
         monkeypatch.setenv(name, value)
     monkeypatch.delenv(missing_name, raising=False)
-    set_credentials_for_esdl_database()
+
+
+    # Act / Assert
+    with (
+        patch("simulator_worker.utils.publish_job_cleanup_resource"),
+        patch("simulator_worker.utils.Credentials.add_credential"),
+        patch("simulator_worker.utils.save_data_table_profiles_to_database"),
+        pytest.raises(RuntimeError, match=re.escape(f"Missing required environment variable: '{missing_name}'")),
+    ):
+        set_credentials_for_esdl_database()
+
+@pytest.mark.parametrize(
+    "missing_name",
+    ["ESDL_OUTPUT_PROFILES_TYPE"],
+)
+def test_create_output_esdl_requires_output_profile(
+    missing_name: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Fail on a missing output profile setting instead of falling back to legacy INFLUXDB_* values or defaults."""
+    # Arrange
+    input_esdl = (Path(__file__).parent / "data" / "esdl" / "simulator_tutorial.esdl").read_text()
+
 
     # Act / Assert
     with (
