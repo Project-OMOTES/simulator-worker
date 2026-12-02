@@ -1426,7 +1426,7 @@ wheels = [
 
 [[package]]
 name = "omotes-simulator-core"
-version = "0.9.1"
+version = "0.9.2rc0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "coolprop" },
@@ -1435,13 +1435,13 @@ dependencies = [
     { name = "networkx" },
     { name = "numpy" },
     { name = "pandas" },
-    { name = "pyesdl" },
+    { name = "pyesdl", extra = ["profiles"] },
     { name = "pyjnius" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/59/84/61357e971f0eb8264e98e4048f38f8771e4dde8c2cffc9d0089d06a65e71/omotes_simulator_core-0.9.1.tar.gz", hash = "sha256:6227a8d838b385faaf8ee2c5cfdece6bd4e859bfffe2e501514f8bc6e4e6fcf6", size = 105425, upload-time = "2026-10-29T09:22:06.919Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/62/de/b9621c9cf88c10dfb0336439e9da992d303afd5cf5a31bb75565773b2d1b/omotes_simulator_core-0.9.2rc0.tar.gz", hash = "sha256:803dda8c833c340d6caafbbe61f20c31d2cd8c2b303222fccd7712a17a01b2ef", size = 106635, upload-time = "2026-12-02T08:34:50.473Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/ed/3a33473bad3f5776eed6ce7e73f0d379d4080b2874a85a5540c5e79a40d8/omotes_simulator_core-0.9.1-py3-none-any.whl", hash = "sha256:3efff8437296cddf373950a873b54768f6b5d16e3c84ecbcccb358e6b20af030", size = 181432, upload-time = "2026-10-29T09:22:05.154Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/eb/e72d66673d9b478276d3882de78ddf3819d487af209cc8f58baa9800f82a/omotes_simulator_core-0.9.2rc0-py3-none-any.whl", hash = "sha256:3fe86f39eae2b051bd786c224dd6e5651e354e9094b72bec13cc96821c389e4b", size = 182946, upload-time = "2026-12-02T08:34:49.236Z" },
 ]
 
 [[package]]
@@ -1945,6 +1945,13 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/7a/97/d2917a96c4f029ea5e44b9c1f85e06ce647642bbaf759f6485e2a359be3d/pyesdl-26.10.4.tar.gz", hash = "sha256:9fbb191c5cc8cdb3ee53d0a99769d082d4037ebf1a5e3c910136890d711c6e67", size = 194406, upload-time = "2026-10-21T12:53:03.241Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bd/27/780ae658c3721ae2ac578de8b5d7aa55d98fccfe66d046e8b72d43bb269a/pyesdl-26.10.4-py3-none-any.whl", hash = "sha256:d866935e346f610eefff2b93fee0c5303b089c8885cd7f1a0e86ed06c578057c", size = 193896, upload-time = "2026-10-21T12:53:01.954Z" },
+]
+
+[package.optional-dependencies]
+profiles = [
+    { name = "influxdb" },
+    { name = "openpyxl" },
+    { name = "psycopg", extra = ["binary"] },
 ]
 
 [[package]]
@@ -2491,7 +2498,7 @@ requires-dist = [
     { name = "certifi", specifier = ">=2026.10.19" },
     { name = "kpi-calculator", specifier = "==0.4.4" },
     { name = "omotes-sdk-python", specifier = "~=5.2.0" },
-    { name = "omotes-simulator-core", specifier = "==0.9.1" },
+    { name = "omotes-simulator-core", specifier = "==0.9.2rc0" },
     { name = "openpyxl" },
     { name = "pandas", specifier = ">=3.0.0,<4.0" },
     { name = "psycopg", extras = ["binary"] },

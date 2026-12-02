@@ -24,7 +24,7 @@ dependencies = [
     "certifi>=2026.10.19",
     "python-dotenv ~= 1.2.4",
     "omotes-sdk-python ~= 5.2.0",
-    "omotes-simulator-core==0.9.1",
+    "omotes-simulator-core==0.9.2rc",
     "pyesdl ~= 26.10.4",
     "openpyxl",
     "psycopg[binary]",
