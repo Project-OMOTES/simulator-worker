@@ -13,7 +13,7 @@ from omotes_sdk.prefect_util import load_input_esdl
 from prefect.states import State
 
 from simulator_worker.prefect_flow import SimulatorFlowResult, simulator_flow
-from simulator_worker.utils import create_output_esdl
+from simulator_worker.utils import create_output_esdl, set_credentials_for_esdl_database
 
 S3_TEST_ENV = {
     "ESDL_OUTPUT_PROFILES_TYPE": "INFLUXDB",
@@ -232,6 +232,7 @@ def test_create_output_esdl_requires_output_profile_database_settings(
     ).items():
         monkeypatch.setenv(name, value)
     monkeypatch.delenv(missing_name, raising=False)
+    set_credentials_for_esdl_database()
 
     # Act / Assert
     with (
