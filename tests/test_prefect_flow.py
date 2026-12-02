@@ -215,9 +215,7 @@ def test_simulator_flow_returns_failed_state_when_failure_artifact_write_fails()
     "missing_name",
     ["DB_HOSTNAME", "DB_PORT", "DB_USERNAME", "DB_PASSWORD"],
 )
-def test_database_settings(
-    missing_name: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_database_settings(missing_name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     """Fail on a missing output profile setting instead of falling back to legacy INFLUXDB_* values or defaults."""
     # Arrange
     for name, value in (
@@ -246,9 +244,7 @@ def test_database_settings(
     "missing_name",
     ["ESDL_OUTPUT_PROFILES_TYPE"],
 )
-def test_create_output_esdl_requires_output_profile(
-    missing_name: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_create_output_esdl_requires_output_profile(missing_name: str, monkeypatch: pytest.MonkeyPatch) -> None:
     """Fail on a missing output profile setting instead of falling back to legacy INFLUXDB_* values or defaults."""
     # Arrange
     input_esdl = (Path(__file__).parent / "data" / "esdl" / "simulator_tutorial.esdl").read_text()
