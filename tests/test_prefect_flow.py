@@ -232,7 +232,6 @@ def test_database_settings(
         monkeypatch.setenv(name, value)
     monkeypatch.delenv(missing_name, raising=False)
 
-
     # Act / Assert
     with (
         patch("simulator_worker.utils.publish_job_cleanup_resource"),
@@ -241,6 +240,7 @@ def test_database_settings(
         pytest.raises(RuntimeError, match=re.escape(f"Missing required environment variable: '{missing_name}'")),
     ):
         set_credentials_for_esdl_database()
+
 
 @pytest.mark.parametrize(
     "missing_name",
@@ -252,7 +252,6 @@ def test_create_output_esdl_requires_output_profile(
     """Fail on a missing output profile setting instead of falling back to legacy INFLUXDB_* values or defaults."""
     # Arrange
     input_esdl = (Path(__file__).parent / "data" / "esdl" / "simulator_tutorial.esdl").read_text()
-
 
     # Act / Assert
     with (
